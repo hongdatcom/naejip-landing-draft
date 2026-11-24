@@ -46,3 +46,6 @@
 /assets/game-20261116-960.webp
   Cache-Control: public, max-age=31536000, immutable
 
+
+/assets/review-cards-20261124/*
+  Cache-Control: public, max-age=31536000, immutable
