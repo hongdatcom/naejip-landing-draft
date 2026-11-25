@@ -219,4 +219,51 @@ if (window.wcs) {
   wcs_do();
 }
 </script>
+
+<!-- Consultation start: button clicks only, not confirmed calls, bookings or purchases. -->
+<script id="nz-consultation-lead">
+(function (w, d) {
+  if (w.__nzConsultationLeadBound) return;
+  w.__nzConsultationLeadBound = true;
+  var lastClicks = new WeakMap();
+
+  function channelFor(link) {
+    var url;
+    try { url = new URL(link.getAttribute('href'), w.location.href); }
+    catch (error) { return null; }
+    if (url.protocol === 'tel:') return 'phone';
+    if (url.hostname === 'pf.kakao.com' && url.pathname === '/_sgJPX') return 'kakao';
+    if (url.hostname === 'www.daangn.com' &&
+        url.pathname.indexOf('/kr/local-profile/kerq516wk8yj/') === 0) return 'daangn';
+    return null;
+  }
+
+  d.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.button > 0) return;
+    var link = event.target && event.target.closest && event.target.closest('a[href]');
+    if (!link) return;
+    var channel = channelFor(link);
+    if (!channel) return;
+    var now = Date.now();
+    var previous = lastClicks.get(link);
+    if (previous !== undefined && now - previous < 1000) return;
+    lastClicks.set(link, now);
+    try {
+      if (w.karrotPixel && typeof w.karrotPixel.track === 'function') {
+        w.karrotPixel.track('Lead');
+      }
+    } catch (error) {
+      // A tracking failure must never stop the consultation link.
+    }
+    var section = link.closest('.mobile-contact, header, footer, section');
+    var placement = section ? (section.id || (section.classList.contains('mobile-contact') ? 'mobile-contact' : section.tagName.toLowerCase())) : 'other';
+    // Channel/placement are available to a separate analytics integration; no contact details are sent.
+    w.dataLayer = w.dataLayer || [];
+    if (typeof w.dataLayer.push === 'function') {
+      w.dataLayer.push({ event: 'consultation_start', contact_channel: channel, contact_placement: placement });
+    }
+  }, false);
+})(window, document);
+</script>
+
 </body></html>
