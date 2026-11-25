@@ -76,6 +76,18 @@ body{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
   window.karrotPixel.track('ViewPage');
 </script>
 <!-- End Danggeun Market Code -->
+
+<!-- Google Analytics 4: nzpipe.kr -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MKP4V7V4W7"></script>
+<script id="nz-ga4">
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', 'G-MKP4V7V4W7', {
+    debug_mode: new URLSearchParams(window.location.search).get('ga_debug') === '1'
+  });
+</script>
+
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -257,10 +269,22 @@ if (window.wcs) {
     }
     var section = link.closest('.mobile-contact, header, footer, section');
     var placement = section ? (section.id || (section.classList.contains('mobile-contact') ? 'mobile-contact' : section.tagName.toLowerCase())) : 'other';
-    // Channel/placement are available to a separate analytics integration; no contact details are sent.
-    w.dataLayer = w.dataLayer || [];
-    if (typeof w.dataLayer.push === 'function') {
-      w.dataLayer.push({ event: 'consultation_start', contact_channel: channel, contact_placement: placement });
+    var channelNames = { phone: '전화 상담', kakao: '카카오 상담', daangn: '당근 문의' };
+    var locationNames = { header: '상단 메뉴', hero: '첫 화면', cost: '비용 안내', reviews: '고객 후기', contact: '하단 상담', 'mobile-contact': '모바일 하단 고정', footer: '하단 메뉴', other: '기타' };
+    if (section && section.classList.contains('hero')) placement = 'hero';
+    var details = {
+      button_name: (link.textContent || '').replace(/\s+/g, ' ').trim(),
+      contact_channel: channelNames[channel],
+      button_location: locationNames[placement] || placement
+    };
+    // Send exactly one GA4 event. Only the visible button label, consultation channel and page location are sent.
+    if (typeof w.gtag === 'function') {
+      w.gtag('event', 'consultation_start', details);
+    } else {
+      w.dataLayer = w.dataLayer || [];
+      if (typeof w.dataLayer.push === 'function') {
+        w.dataLayer.push(Object.assign({ event: 'consultation_start' }, details));
+      }
     }
   }, false);
 })(window, document);
