@@ -294,10 +294,10 @@ if (window.wcs) {
 (function (w, d) {
   'use strict';
   if (w.__nzButtonTracking) return;
-  w.__nzButtonTracking = '20261207-v1';
+  w.__nzButtonTracking = '20261207-v2';
   var game = /\/game\/?$/.test(w.location.pathname);
   var selector = 'a[href], button, summary';
-  var records = new WeakMap(), observed = new Set(), seen = new Set();
+  var records = new WeakMap(), observed = new Set(), seen = new Set(), clicked = new Set();
   var serials = {}, scanPending = false;
   var locations = {hero:'첫 화면',cases:'해결 사례',standard:'작업 기준',cost:'비용 안내',faq:'자주 묻는 질문',contact:'하단 상담',reviews:'고객 후기'};
   function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
@@ -348,6 +348,11 @@ if (window.wcs) {
   }
   function key(p) { return [p.page_name,p.screen_name,p.button_id,p.button_name,p.coupon_type].join('|'); }
   function send(name,p) {
+    if (name==='nz_button_view' || name==='nz_button_click') {
+      var k=key(p), firstClick=name==='nz_button_click' && !clicked.has(k);
+      p=Object.assign({},p,{button_view_count:name==='nz_button_view'?1:0,button_click_count:firstClick?1:0});
+      if (firstClick) clicked.add(k);
+    }
     try { if (typeof w.gtag === 'function') w.gtag('event', name, p); } catch (_) {}
   }
   function visible(el) {
