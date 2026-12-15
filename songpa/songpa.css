@@ -1,0 +1,28 @@
+.songpa-page .hero h1{font-size:clamp(40px,4.3vw,59px);line-height:1.24}
+.songpa-heading-location{color:#fff}
+.songpa-page .hero-sub{max-width:560px}
+.songpa-page .hero-bottom{font-size:13px}
+.songpa-coverage{background:#fff;border-bottom:1px solid var(--line);padding:44px 0!important}
+.songpa-area-intro{display:flex;justify-content:space-between;align-items:end;gap:32px}
+.songpa-area-intro h2{font-size:29px;line-height:1.4;letter-spacing:-1px}
+.songpa-area-intro .kicker{margin-bottom:8px}
+.songpa-area-intro>p{font-size:16px;color:var(--gray);line-height:1.8}
+.songpa-neighborhoods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0;margin:26px 0 20px;list-style:none}
+.songpa-neighborhoods li{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px 12px;text-align:center;font-weight:750;font-size:15px;line-height:1.6}
+.songpa-area-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:14px;color:var(--gray)}
+.songpa-area-bottom a{color:#087f76;font-weight:800;min-height:44px;display:flex;align-items:center;border-bottom:1px solid #087f7666}
+.songpa-case-note{color:var(--gray);font-size:14px;line-height:1.6;margin:-12px 0 20px}
+.songpa-page .nav nav{gap:18px}
+@media(max-width:1000px){.songpa-page .nav nav{gap:10px;font-size:12px}.songpa-neighborhoods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .songpa-page .hero h1{font-size:clamp(37px,9.2vw,52px);line-height:1.25;letter-spacing:-1.3px}
+ .songpa-page .hero-sub{font-size:16px;line-height:1.85;text-wrap:pretty}
+ .songpa-page .eyebrow{font-size:12px;letter-spacing:0;line-height:1.6}
+ .songpa-page .hero-bottom{font-size:12px;line-height:1.6}
+ .songpa-coverage{padding:32px 0!important}
+ .songpa-area-intro{display:block}.songpa-area-intro h2{font-size:25px}.songpa-area-intro>p{margin-top:14px;font-size:16px}
+ .songpa-neighborhoods{gap:8px;margin:20px 0 14px}.songpa-neighborhoods li{padding:12px 8px;font-size:14px}
+ .songpa-area-bottom{display:block;font-size:14px}.songpa-area-bottom a{width:fit-content;margin-top:8px}
+ .songpa-case-note{font-size:13px;margin:0 0 12px}
+}
+@media(max-width:360px){.songpa-page .hero h1{font-size:35px}.songpa-page .hero-sub{font-size:15px}}
