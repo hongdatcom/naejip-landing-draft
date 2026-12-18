@@ -410,6 +410,25 @@ if (window.wcs) {
     var previous = lastClicks.get(link);
     if (previous !== undefined && now - previous < 1000) return;
     lastClicks.set(link, now);
+    // Google Ads: consultation-link clicks, not completed calls or bookings.
+    // Scoped to the main landing page; reuse the existing duplicate-click guard.
+    if (w.location.pathname === '/') {
+      var adsConversions = {
+        phone: 'AW-673983951/GUYTCNTmic8dEM_bsMEC',
+        kakao: 'AW-673983951/16wQCNfmic8dEM_bsMEC',
+        daangn: 'AW-673983951/D8JICNrmic8dEM_bsMEC'
+      };
+      try {
+        if (typeof w.gtag === 'function') {
+          w.gtag('event', 'conversion', {
+            send_to: adsConversions[channel],
+            transport_type: 'beacon'
+          });
+        }
+      } catch (error) {
+        // Measurement must never block telephone or chat navigation.
+      }
+    }
     try {
       if (w.karrotPixel && typeof w.karrotPixel.track === 'function') {
         w.karrotPixel.track('Lead');
